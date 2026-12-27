@@ -397,3 +397,46 @@ describe("VaultSwapCard", () => {
     expect(screen.getByText("Approval spender:")).toHaveTextContent(`Approval spender: ${SPENDER}`);
   });
 });
+
+describe("optional funding for the Polygon vault", () => {
+  const view: VaultView = {
+    ...APPROVE,
+    primary: { kind: "insufficient-balance", label: "Insufficient USDC balance", disabled: true },
+  };
+  const initial = process.env.NEXT_PUBLIC_POLYGON_USDC_FUNDING;
+  afterEach(() => {
+    if (initial === undefined) delete process.env.NEXT_PUBLIC_POLYGON_USDC_FUNDING;
+    else process.env.NEXT_PUBLIC_POLYGON_USDC_FUNDING = initial;
+  });
+
+  it("is hidden by default", () => {
+    delete process.env.NEXT_PUBLIC_POLYGON_USDC_FUNDING;
+    setup({ view });
+    expect(screen.queryByText(/Need native USDC/)).not.toBeInTheDocument();
+  });
+
+  it("offers two fixed markets without enabling or starting a swap", async () => {
+    process.env.NEXT_PUBLIC_POLYGON_USDC_FUNDING = "bitpont";
+    const { cb } = setup({ view });
+    await userEvent.setup().click(screen.getByText("Need native USDC on Polygon?"));
+    const links = screen.getAllByRole("link", { name: /on Bitpont/ });
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "https://www.bitpont.com/swap/polygon/pol/usdc/#swap-workspace",
+      "https://www.bitpont.com/bridge/ethereum/usdc/polygon/usdc/#bridgeTicket",
+    ]);
+    for (const link of links) expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByRole("button", { name: "Insufficient USDC balance" })).toBeDisabled();
+    for (const fn of Object.values(cb)) expect(fn).not.toHaveBeenCalled();
+  });
+
+  it.each<Partial<VaultSwapCardProps>>([
+    { selectedChainId: 8453 },
+    { direction: "eusdToUsdc" },
+    { view: APPROVE },
+    { view: { ...view, lockForm: true } },
+  ])("excludes other networks, directions and transaction states %#", (overrides) => {
+    process.env.NEXT_PUBLIC_POLYGON_USDC_FUNDING = "bitpont";
+    setup({ view, ...overrides });
+    expect(screen.queryByText(/Need native USDC/)).not.toBeInTheDocument();
+  });
+});
