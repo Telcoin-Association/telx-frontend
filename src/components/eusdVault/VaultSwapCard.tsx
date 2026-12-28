@@ -144,8 +144,10 @@ export function VaultSwapCard({
             <details className="text-sm text-primary">
               <summary className="cursor-pointer text-tblue-700">Need native USDC on Polygon?</summary>
               <p className="my-2">
-                Fund your own wallet on Bitpont. Verify the recipient, fees and minimum received. Keep POL for gas.
-                Bitpont may earn a fee. Return here after native USDC arrives. The vault cannot use USDC.e.
+                This vault requires native USDC. If you hold USDC.e, swap it first.
+                Fund your own wallet and keep POL for gas.
+                Check the recipient, fees and minimum received. Bitpont may earn a fee on eligible routes.
+                Return here after native USDC arrives.
               </p>
               <a
                 href="https://www.bitpont.com/swap/polygon/pol/usdc/#swap-workspace"
@@ -156,12 +158,28 @@ export function VaultSwapCard({
                 Swap POL for USDC on Bitpont (new tab)
               </a>
               <a
+                href="https://www.bitpont.com/swap/polygon/0x2791bca1f2de4661ed88a30c99a7a9449aa84174/usdc/#swap-workspace"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Swap Polygon USDC.e for native USDC on Bitpont (new tab)
+              </a>
+              <a
                 href="https://www.bitpont.com/bridge/ethereum/usdc/polygon/usdc/#bridgeTicket"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block py-2 text-tblue-700 underline"
               >
                 Bridge USDC from Ethereum on Bitpont (new tab)
+              </a>
+              <a
+                href="https://www.bitpont.com/bridge/base/usdc/polygon/usdc/#bridgeTicket"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Bridge USDC from Base on Bitpont (new tab)
               </a>
             </details>
           )}

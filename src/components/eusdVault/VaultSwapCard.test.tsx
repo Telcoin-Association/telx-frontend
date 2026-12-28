@@ -415,16 +415,24 @@ describe("optional funding for the Polygon vault", () => {
     expect(screen.queryByText(/Need native USDC/)).not.toBeInTheDocument();
   });
 
-  it("offers two fixed markets without enabling or starting a swap", async () => {
+  it("offers four fixed markets without enabling or starting a swap", async () => {
     process.env.NEXT_PUBLIC_POLYGON_USDC_FUNDING = "bitpont";
     const { cb } = setup({ view });
     await userEvent.setup().click(screen.getByText("Need native USDC on Polygon?"));
     const links = screen.getAllByRole("link", { name: /on Bitpont/ });
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "https://www.bitpont.com/swap/polygon/pol/usdc/#swap-workspace",
+      "https://www.bitpont.com/swap/polygon/0x2791bca1f2de4661ed88a30c99a7a9449aa84174/usdc/#swap-workspace",
       "https://www.bitpont.com/bridge/ethereum/usdc/polygon/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/base/usdc/polygon/usdc/#bridgeTicket",
     ]);
-    for (const link of links) expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(links[1]).toHaveTextContent("Swap Polygon USDC.e for native USDC");
+    expect(links[3]).toHaveTextContent("Bridge USDC from Base");
+    expect(screen.getByText(/Bitpont may earn a fee on eligible routes/)).toBeInTheDocument();
+    for (const link of links) {
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      expect(link).toHaveAttribute("target", "_blank");
+    }
     expect(screen.getByRole("button", { name: "Insufficient USDC balance" })).toBeDisabled();
     for (const fn of Object.values(cb)) expect(fn).not.toHaveBeenCalled();
   });
