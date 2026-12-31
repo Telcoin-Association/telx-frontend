@@ -230,7 +230,7 @@ describe("VaultSwapCard", () => {
     expectInOrder(panelLabel("From"), screen.getByText(symbolIn), panelLabel("To"), screen.getByText(symbolOut));
     // The chain logos are hidden from the accessibility tree, so these are the two token icons in order.
     const icons = screen.getAllByRole("img");
-    expect(icons).toHaveLength(2);
+    expect(icons).toHaveLength(4);
     expect(icons[0]).toHaveAccessibleName(symbolIn);
     expect(iconSource(icons[0])).toContain(iconIn);
     expect(icons[1]).toHaveAccessibleName(symbolOut);
@@ -242,7 +242,7 @@ describe("VaultSwapCard", () => {
 
   it("shows a dash for balances that are not known", () => {
     setup();
-    expect(screen.getAllByText("Balance: —")).toHaveLength(2);
+    expect(screen.getAllByText("Balance: —")).toHaveLength(4);
   });
 
   it("shows each balance in its own panel", () => {
@@ -269,7 +269,7 @@ describe("VaultSwapCard", () => {
     expect(quoteOutput()).toHaveValue("");
     expect(quoteOutput()).toHaveAttribute("placeholder", "0.0");
     // Fee and vault liquidity.
-    expect(screen.getAllByText("—")).toHaveLength(2);
+    expect(screen.getAllByText("—")).toHaveLength(4);
   });
 
   it("disables the selector, toggle, input and MAX while the form is locked and fires no callbacks", async () => {
@@ -387,7 +387,7 @@ describe("VaultSwapCard", () => {
     setup({ view: { ...APPROVE, primary: { kind: "connect", label: "Connect Wallet", disabled: false, action: "connect" } } });
     expect(screen.getByTestId("connect-button")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Connect Wallet" })).not.toBeInTheDocument();
-    expect(screen.getAllByText("Balance: —")).toHaveLength(2);
+    expect(screen.getAllByText("Balance: —")).toHaveLength(4);
   });
 
   it("shows the approval spender address in full", () => {
@@ -425,6 +425,8 @@ describe("optional funding for the Polygon vault", () => {
       "https://www.bitpont.com/swap/polygon/0x2791bca1f2de4661ed88a30c99a7a9449aa84174/usdc/#swap-workspace",
       "https://www.bitpont.com/bridge/ethereum/usdc/polygon/usdc/#bridgeTicket",
       "https://www.bitpont.com/bridge/base/usdc/polygon/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/arbitrum/usdc/polygon/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/evm-56/usdc/polygon/usdc/#bridgeTicket",
     ]);
     expect(links[1]).toHaveTextContent("Swap Polygon USDC.e for native USDC");
     expect(links[3]).toHaveTextContent("Bridge USDC from Base");

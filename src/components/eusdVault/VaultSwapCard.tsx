@@ -181,6 +181,22 @@ export function VaultSwapCard({
               >
                 Bridge USDC from Base on Bitpont (new tab)
               </a>
+              <a
+                href="https://www.bitpont.com/bridge/arbitrum/usdc/polygon/usdc/#bridgeTicket"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Bridge Arbitrum USDC on Bitpont (new tab)
+              </a>
+              <a
+                href="https://www.bitpont.com/bridge/evm-56/usdc/polygon/usdc/#bridgeTicket"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Bridge Binance-Peg USDC on BNB Smart Chain on Bitpont (new tab)
+              </a>
             </details>
           )}
       </div>
