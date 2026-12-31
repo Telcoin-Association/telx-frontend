@@ -1,6 +1,6 @@
 import React from "react";
 import type { Address } from "viem";
-import { VAULT_DECIMALS, directionRoute } from "@/web3/eusdVault/deployments";
+import { VAULT_DECIMALS, VAULT_DEPLOYMENTS, directionRoute } from "@/web3/eusdVault/deployments";
 import { formatAmount } from "@/web3/eusdVault/format";
 import type { SwapDirection, VaultChainId, VaultView } from "@/web3/eusdVault/types";
 import { VaultActions } from "./VaultActions";
@@ -135,6 +135,70 @@ export function VaultSwapCard({
           onRefresh={onRefresh}
           onDone={onDone}
         />
+        {process.env.NEXT_PUBLIC_POLYGON_USDC_FUNDING === "bitpont" &&
+          !locked &&
+          view.primary.kind === "insufficient-balance" &&
+          selectedChainId === 137 &&
+          shownDirection === "usdcToEusd" &&
+          VAULT_DEPLOYMENTS[137].gem.toLowerCase() === "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359" && (
+            <details className="text-sm text-primary">
+              <summary className="cursor-pointer text-tblue-700">Need native USDC on Polygon?</summary>
+              <p className="my-2">
+                This vault requires native USDC. If you hold USDC.e, swap it first.
+                Fund your own wallet and keep POL for gas.
+                Check the recipient, fees and minimum received. Bitpont may earn a fee on eligible routes.
+                Return here after native USDC arrives.
+              </p>
+              <a
+                href="https://www.bitpont.com/swap/polygon/pol/usdc/#swap-workspace"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Swap POL for USDC on Bitpont (new tab)
+              </a>
+              <a
+                href="https://www.bitpont.com/swap/polygon/0x2791bca1f2de4661ed88a30c99a7a9449aa84174/usdc/#swap-workspace"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Swap Polygon USDC.e for native USDC on Bitpont (new tab)
+              </a>
+              <a
+                href="https://www.bitpont.com/bridge/ethereum/usdc/polygon/usdc/#bridgeTicket"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Bridge USDC from Ethereum on Bitpont (new tab)
+              </a>
+              <a
+                href="https://www.bitpont.com/bridge/base/usdc/polygon/usdc/#bridgeTicket"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Bridge USDC from Base on Bitpont (new tab)
+              </a>
+              <a
+                href="https://www.bitpont.com/bridge/arbitrum/usdc/polygon/usdc/#bridgeTicket"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Bridge Arbitrum USDC on Bitpont (new tab)
+              </a>
+              <a
+                href="https://www.bitpont.com/bridge/evm-56/usdc/polygon/usdc/#bridgeTicket"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-tblue-700 underline"
+              >
+                Bridge Binance-Peg USDC on BNB Smart Chain on Bitpont (new tab)
+              </a>
+            </details>
+          )}
       </div>
     </VaultCard>
   );
